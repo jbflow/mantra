@@ -17,10 +17,6 @@ release of [mantra-remote-script](https://github.com/jbflow/mantra-remote-script
 that release's source archive by its release tag, not the development branch. It only copies
 Python source files needed by the Remote Script.
 
-**Release availability:** The upstream repository currently has no published releases. The installer
-will stop and explain this rather than install unreviewed branch code. Once a stable release is
-published, the same installer will discover it without a hardcoded version.
-
 ## Guided install
 
 1. Download this repository, then open the `installer` folder.

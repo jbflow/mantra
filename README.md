@@ -44,8 +44,6 @@ Live installation.
 
 - **Open the hosted application:** [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com)
 - **Install the Ableton Remote Script:** follow the [installation guide](docs/INSTALLATION.md).
-  The installer only installs a published stable release; the upstream repository currently has no
-  published releases, so an installation cannot complete until a release is published.
 - **Start using it:** follow the [getting-started guide](docs/GETTING_STARTED.md).
 - **Connect Ableton Live:** follow the [Ableton Live connection guide](docs/ABLETON_LIVE.md).
 - **Desktop-style entry point:** copy the matching shortcut from [`desktop/`](desktop/) to your

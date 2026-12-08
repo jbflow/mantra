@@ -3,9 +3,10 @@
 ## The installer says there is no stable release
 
 The installer deliberately downloads only a published, non-prerelease release from the
-[Remote Script releases page](https://github.com/jbflow/mantra-remote-script/releases). That
-repository currently has no published releases. Wait for a stable release rather than switching the
-installer to a development branch.
+[Remote Script releases page](https://github.com/jbflow/mantra-remote-script/releases). Check that
+a stable release is available there and try again; do not switch to a development branch.
+
+## The installer cannot reach GitHub
 
 If GitHub cannot be reached because Python reports a certificate verification error, repair the
 Python installation's trusted certificate store and retry. Do not turn off TLS certificate checks.
