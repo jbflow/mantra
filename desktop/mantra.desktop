@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Mantra
+Comment=Open the hosted Mantra music assistant
+Exec=xdg-open https://mantra.taoflowaudio.com
+Icon=web-browser
+Terminal=false
