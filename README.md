@@ -40,6 +40,11 @@ There is no standalone Mantra backend service in the runtime path. The current A
 is the Remote Script; passing its mock tests does not establish that it behaves correctly in a real
 Live installation.
 
+## Quickstart (If you've done this sort of thing before)
+
+- **Open Mantra** — [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com)
+- **Download the Remote Script** — [Latest release](https://github.com/jbflow/mantra-remote-script/releases/latest)
+
 ## Try Mantra
 
 - **Open the hosted application:** [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com)
@@ -52,6 +57,10 @@ Live installation.
 
 These are four separate steps: install the Remote Script, enable it in Live, open the web app, and
 connect the app to Live. Installing the script alone does not start the web app or connect it.
+
+## Developers
+
+Curious about what goes on behind the scenes? Follow the [White Rabbit 🐇](https://github.com/jbflow/mantra-fe).
 
 ## Guides
 

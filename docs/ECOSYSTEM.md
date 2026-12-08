@@ -53,7 +53,7 @@ Users should choose based on their browser, network, and privacy needs.
 
 ### Experimental NLP classifier
 
-The local workspace contains a `mantra-nlp` project with no configured Git remote or verified
+The local workspace contains a `mantra-nlp` 🐇 project with no configured Git remote or verified
 public repository URL. It is a separate research experiment. It trains/evaluates a single-clause
 classifier, currently limited to nine of 86 audited MIP actions. It predicts a `domain.action`
 label, not slots or executable MIP. It is not imported by the production Engine/frontend and its
@@ -66,7 +66,7 @@ the [experimental NLP README](https://github.com/jbflow/mantra-nlp) where access
 
 ### Wake-word training project
 
-[`mantra-wakeword`](https://github.com/jbflow/mantra-wakeword) is a separate **private** repository
+[`mantra-wakeword` 🐇](https://github.com/jbflow/mantra-wakeword) is a separate **private** repository
 for wake-word datasets, training/evaluation scripts, and a Python runtime detector. It is not a
 dependency of the public app and is not the detector the current frontend invokes. Its files may
 include audio/data that require careful privacy and licensing review; do not mirror or publish
@@ -91,8 +91,8 @@ those data without authorization.
 | `mantra-fe` | Next.js, React/React DOM, Engine, MIP, optional `@huggingface/transformers`, `bumblebee-hotword`, plus declared `pako`. Browser APIs provide microphone, Web Speech, MIDI, audio, and speech synthesis where supported. | Node.js 20+, npm, TypeScript, Vitest, jsdom, ESLint, Tailwind/PostCSS and related build packages. `npm ci`, `npm run dev`, `npm test`, `npm run build`. |
 | `mantra-remote-script` | Ableton Live's bundled Python APIs and Python standard library. The script implements its own WebSocket protocol. | Python 3.11 test container / `pytest` pins; LiveAPI-mock on `PYTHONPATH`. `make test-remote-script` via Docker or pytest locally. |
 | `LiveAPI-mock` | Python package named `live-api-mock` provides a `Live` module for tests only. | Python package metadata supports Python 3.7+; pytest test dependencies; generated API stubs sourced from `PhotonicVelocity/LiveAPI`. |
-| Workspace-local `mantra-nlp` (no Git remote configured) | Not a production dependency. | Python 3.11, PyTorch/Transformers, NumPy, ONNX/ONNX Runtime, Node.js for dataset tools/Engine comparison. Exact packages are in `requirements.lock.txt`. |
-| Private `mantra-wakeword` | Not a dependency of the current frontend. | Separate Python dataset, training, and evaluation project. Its `requirements-train.txt` currently lists NumPy and PyYAML, but code also imports PyTorch, torchaudio, and (for microphone streaming) PyAudio; the checked-in requirements file alone is not a complete environment specification. |
+| Workspace-local `mantra-nlp` 🐇 (no Git remote configured) | Not a production dependency. | Python 3.11, PyTorch/Transformers, NumPy, ONNX/ONNX Runtime, Node.js for dataset tools/Engine comparison. Exact packages are in `requirements.lock.txt`. |
+| Private `mantra-wakeword` 🐇 | Not a dependency of the current frontend. | Separate Python dataset, training, and evaluation project. Its `requirements-train.txt` currently lists NumPy and PyYAML, but code also imports PyTorch, torchaudio, and (for microphone streaming) PyAudio; the checked-in requirements file alone is not a complete environment specification. |
 | `mantra-docker` | None at application runtime. | Docker Engine, Compose v2, GNU Make; Node/Python and project dependencies live in container images. |
 
 Direct JavaScript dependencies are listed in each repository's `package.json` and lockfile; Python
