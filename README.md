@@ -60,7 +60,19 @@ connect the app to Live. Installing the script alone does not start the web app 
 
 ## Developers
 
-Curious about what goes on behind the scenes? Follow the [White Rabbit 🐇](https://github.com/jbflow/mantra-fe).
+Start with the [contributor guide](docs/CONTRIBUTING.md) for repository setup, local development,
+and test commands. The main code repositories are:
+
+- [Frontend](https://github.com/jbflow/mantra-fe) — hosted browser app
+- [Engine](https://github.com/jbflow/mantra-engine) — text interpretation and context
+- [Musical Intent Protocol](https://github.com/jbflow/musical-intent-protocol) — typed intent contract
+- [Ableton Remote Script](https://github.com/jbflow/mantra-remote-script) — Live integration
+- [Docker test pipeline](https://github.com/jbflow/mantra-docker) — cross-repository tests
+- [LiveAPI-mock](https://github.com/jbflow/LiveAPI-mock) — offline test double for Live's API
+
+The [architecture guide](docs/ARCHITECTURE.md) explains how these components fit together.
+Curious about what goes on behind the scenes? Follow the
+[White Rabbit 🐇](https://github.com/jbflow/mantra-fe).
 
 ## Guides
 
