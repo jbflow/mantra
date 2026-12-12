@@ -40,28 +40,30 @@ There is no standalone Mantra backend service in the runtime path. The current A
 is the Remote Script; passing its mock tests does not establish that it behaves correctly in a real
 Live installation.
 
-## Quickstart (If you've done this sort of thing before)
+## Download and install
 
-- **Open Mantra** — [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com)
-- **Download the Remote Script** — [Latest release](https://github.com/jbflow/mantra-remote-script/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/jbflow/mantra?label=latest%20release)](https://github.com/jbflow/mantra/releases/latest)
 
-## Try Mantra
+| Platform | Installer |
+| --- | --- |
+| macOS Apple Silicon | [Download for ARM64](https://github.com/jbflow/mantra/releases/latest/download/Mantra-macos-arm64.dmg) |
+| macOS Intel | [Download for Intel](https://github.com/jbflow/mantra/releases/latest/download/Mantra-macos-x86_64.dmg) |
+| Windows 64-bit | [Download for Windows](https://github.com/jbflow/mantra/releases/latest/download/Mantra-Windows-x86_64.exe) |
 
-- **Open the hosted application:** [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com)
-- **Install the Ableton Remote Script:** follow the [installation guide](docs/INSTALLATION.md).
-- **Start using it:** follow the [getting-started guide](docs/GETTING_STARTED.md).
-- **Connect Ableton Live:** follow the [Ableton Live connection guide](docs/ABLETON_LIVE.md).
-- **Desktop-style entry point:** copy the matching shortcut from [`desktop/`](desktop/) to your
-  Desktop, or install the website as an app from a browser that supports that feature. This opens
-  the hosted website; it does not package a second frontend.
-
-These are four separate steps: install the Remote Script, enable it in Live, open the web app, and
-connect the app to Live. Installing the script alone does not start the web app or connect it.
+Close Ableton Live, download and run the installer, then select **Mantra** as a Control Surface in
+Live's MIDI settings. Open [Mantra](https://mantra.taoflowaudio.com) and connect. The installer can
+optionally add a desktop shortcut. [Installation notes](docs/INSTALLATION.md)
 
 ## Developers
 
 Start with the [contributor guide](docs/CONTRIBUTING.md) for repository setup, local development,
 and test commands. The main code repositories are:
+
+Installer builds can be run with the **Build installers** GitHub Actions workflow. Pushing a
+stable `vMAJOR.MINOR.PATCH` tag builds all three installers and publishes them together in a
+GitHub Release. A manual workflow run builds downloadable CI artifacts without publishing.
+To run installer tests locally, install `installer/requirements-build.txt` in a Python environment
+and run `python -m unittest discover -s installer -p "test_*.py"`.
 
 - [Frontend](https://github.com/jbflow/mantra-fe) — hosted browser app
 - [Engine](https://github.com/jbflow/mantra-engine) — text interpretation and context

@@ -8,24 +8,23 @@ a stable release is available there and try again; do not switch to a developmen
 
 ## The installer cannot reach GitHub
 
-If GitHub cannot be reached because Python reports a certificate verification error, repair the
-Python installation's trusted certificate store and retry. Do not turn off TLS certificate checks.
+Check your internet connection and try again. Do not turn off TLS certificate checks.
 
 ## The installer cannot find Ableton's folder
 
-Ableton Live's User Library may be in a custom location. In Live, find the User Library path in
-Preferences/Settings, then rerun the installer and enter its `Remote Scripts` directory. You can
-also pass that full path with `--remote-scripts-dir`.
+Open Ableton Live at least once so its default User Library is created, then retry. The packaged
+installer cannot detect a custom User Library location. If you have moved your library, the
+installer may not be able to install the script into the library Live actually uses.
 
 Do not grant administrator access to work around an incorrect path. Install into your own User
 Library, not the system application bundle.
 
 ## The installer refuses an existing `Mantra` folder
 
-The installer protects existing and manually modified folders. It will update a folder only when
-its `.mantra-install.json` manifest matches the files installed by the previous run. Preserve or
-back up the folder, then move it out of `Remote Scripts` yourself before installing. Unrelated
-Remote Script folders are not changed.
+The installer protects existing and manually modified folders. It updates a managed folder only
+when its manifest matches the installed files; Live-generated Python bytecode is ignored. Preserve
+or back up a manually installed or modified folder before moving it aside. Other Remote Script
+folders are not changed.
 
 ## Mantra is missing in Live's Control Surface list
 
