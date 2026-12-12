@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import shutil
 import stat
 import sys
@@ -52,7 +53,7 @@ def select_latest_stable_release(releases):
     return max(stable, key=lambda release: release["published_at"])
 
 
-def fetch_latest_stable_release():
+def fetch_latest_stable_release(ssl_context=None):
     request = urllib.request.Request(
         RELEASES_API,
         headers={
@@ -61,7 +62,7 @@ def fetch_latest_stable_release():
         },
     )
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+        with urllib.request.urlopen(request, timeout=30, context=ssl_context) as response:
             data = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as error:
         raise InstallerError(
@@ -80,7 +81,7 @@ def fetch_latest_stable_release():
     return select_latest_stable_release(data)
 
 
-def _download_archive(url, destination):
+def _download_archive(url, destination, ssl_context=None):
     parsed_url = urllib.parse.urlparse(url)
     expected_path = f"/repos/{REPOSITORY}/zipball/"
     if (
@@ -92,7 +93,7 @@ def _download_archive(url, destination):
 
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(request, timeout=60) as response:
+        with urllib.request.urlopen(request, timeout=60, context=ssl_context) as response:
             final_host = urllib.parse.urlparse(response.geturl()).hostname
             if final_host not in {"api.github.com", "codeload.github.com", "github.com"}:
                 raise InstallerError("The release archive redirected to an unexpected host.")
@@ -160,6 +161,7 @@ def _source_root(paths):
 
 def _managed_python_files(archive, paths, root):
     files = {}
+    total_size = 0
     for info, path in paths:
         if info.is_dir() or path.suffix != ".py":
             continue
@@ -175,6 +177,9 @@ def _managed_python_files(archive, paths, root):
             continue
         if relative.as_posix() in files:
             raise InstallerError("The release archive contains duplicate Python files.")
+        total_size += info.file_size
+        if total_size > MAX_ARCHIVE_BYTES:
+            raise InstallerError("The unpacked Remote Script is larger than the installer allows.")
         files[relative.as_posix()] = archive.read(info)
 
     if "__init__.py" not in files or "Mantra.py" not in files:
@@ -224,8 +229,15 @@ def _read_managed_install(target):
         if relative == MARKER_NAME:
             continue
         if path.is_file():
+            if path.parent.name == "__pycache__":
+                match = re.fullmatch(r"(.+)\.cpython-\d+(?:\.opt-[12])?\.pyc", path.name)
+                source = (path.parent.parent / (match.group(1) + ".py")) if match else None
+                if source is not None and source.relative_to(target).as_posix() in expected:
+                    continue
             actual_files.add(relative)
         elif path.is_dir():
+            if path.name == "__pycache__":
+                continue
             actual_dirs.add(relative)
     if actual_files != set(expected) or actual_dirs != set(expected_dirs):
         raise InstallerError(
@@ -341,28 +353,44 @@ def _candidate_remote_scripts(system, home):
         ]
     elif system == "Windows":
         libraries = [
-            home / "Documents" / "Ableton" / "User Library",
+            _windows_known_folder("FDD39AD0-238F-46AF-ADB4-6C85480369C7")
+            / "Ableton" / "User Library",
             home / "OneDrive" / "Documents" / "Ableton" / "User Library",
         ]
         one_drive = os.environ.get("OneDrive")
         if one_drive:
-            libraries.insert(
-                0, Path(one_drive) / "Documents" / "Ableton" / "User Library"
-            )
+            libraries.append(Path(one_drive) / "Documents" / "Ableton" / "User Library")
     else:
         raise InstallerError(
             "This installer supports Ableton Live User Library path detection on macOS and "
             "Windows only. Linux Live installations are not supported by this workflow."
         )
 
-    candidates = [library / "Remote Scripts" for library in libraries]
-    existing_remote_scripts = [path for path in candidates if path.is_dir()]
-    if existing_remote_scripts:
-        return existing_remote_scripts[0]
     existing_libraries = [library for library in libraries if library.is_dir()]
     if existing_libraries:
         return existing_libraries[0] / "Remote Scripts"
-    return candidates[0]
+    raise InstallerError(
+        "Ableton Live's User Library could not be found in its usual location. "
+        "Open Ableton Live at least once and check that its User Library exists. "
+        "Custom User Library locations are not detected by this installer."
+    )
+
+
+def _windows_known_folder(folder_id):
+    import ctypes
+    import uuid
+
+    shell32 = ctypes.windll.shell32
+    ole32 = ctypes.windll.ole32
+    guid = (ctypes.c_ubyte * 16).from_buffer_copy(uuid.UUID(folder_id).bytes_le)
+    path = ctypes.c_wchar_p()
+    result = shell32.SHGetKnownFolderPath(ctypes.byref(guid), 0, None, ctypes.byref(path))
+    if result != 0:
+        raise InstallerError(f"Windows could not locate a required user folder (error {result}).")
+    try:
+        return Path(path.value)
+    finally:
+        ole32.CoTaskMemFree(ctypes.cast(path, ctypes.c_void_p))
 
 
 def _confirm_install(release, destination, assume_yes):
@@ -420,7 +448,7 @@ def main(argv=None):
             raise InstallerError(
                 "This installer supports macOS and Windows Ableton installations only."
             )
-        suggested = _candidate_remote_scripts(system, Path.home())
+        suggested = None if args.remote_scripts_dir else _candidate_remote_scripts(system, Path.home())
         destination = _choose_destination(
             suggested, args.remote_scripts_dir, args.yes
         )

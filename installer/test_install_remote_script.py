@@ -6,6 +6,7 @@ import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
+import installer_gui
 from install_remote_script import (
     InstallerError,
     _candidate_remote_scripts,
@@ -155,6 +156,21 @@ class InstallationTests(unittest.TestCase):
             install_archive(self.archive, self.remote_scripts, release("v2", "2026-02-01"))
         self.assertEqual((target / "Mantra.py").read_text(encoding="utf-8"), "local modification\n")
 
+    def test_upgrade_allows_live_generated_bytecode_but_not_unrelated_cache_files(self):
+        self.write_release({"release/__init__.py": "", "release/Mantra.py": "old\n"})
+        target = install_archive(self.archive, self.remote_scripts, release("v1", "2026-01-01"))
+        cache = target / "__pycache__"
+        cache.mkdir()
+        (cache / "Mantra.cpython-311.pyc").write_bytes(b"generated")
+        self.write_release({"release/__init__.py": "", "release/Mantra.py": "new\n"})
+        install_archive(self.archive, self.remote_scripts, release("v2", "2026-02-01"))
+        self.assertEqual((target / "Mantra.py").read_text(), "new\n")
+        cache.mkdir()
+        (cache / "notes.txt").write_text("keep")
+        with self.assertRaisesRegex(InstallerError, "unexpected files"):
+            install_archive(self.archive, self.remote_scripts, release("v3", "2026-03-01"))
+        self.assertEqual((cache / "notes.txt").read_text(), "keep")
+
     def test_failed_upgrade_restores_previous_installation(self):
         self.write_release(
             {
@@ -231,12 +247,77 @@ class PlatformPathTests(unittest.TestCase):
             one_drive = Path(temp_dir) / "OneDrive"
             expected = one_drive / "Documents" / "Ableton" / "User Library" / "Remote Scripts"
             expected.mkdir(parents=True)
-            with patch.dict(os.environ, {"OneDrive": str(one_drive)}, clear=True):
+            with patch.dict(os.environ, {"OneDrive": str(one_drive)}, clear=True), patch(
+                "install_remote_script._windows_known_folder", return_value=home / "Documents"
+            ):
+                self.assertEqual(_candidate_remote_scripts("Windows", home), expected)
+
+    def test_creates_remote_scripts_in_detected_library(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            home = Path(temp_dir)
+            library = home / "Music" / "Ableton" / "User Library"
+            library.mkdir(parents=True)
+            self.assertEqual(_candidate_remote_scripts("Darwin", home), library / "Remote Scripts")
+
+    def test_missing_user_library_is_reported_instead_of_guessing(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            with self.assertRaisesRegex(InstallerError, "User Library could not be found"):
+                _candidate_remote_scripts("Darwin", temp_dir)
+
+    def test_windows_uses_redirected_documents_folder(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            home = Path(temp_dir)
+            documents = home / "redirected"
+            expected = documents / "Ableton" / "User Library" / "Remote Scripts"
+            expected.parent.mkdir(parents=True)
+            with patch.dict(os.environ, {}, clear=True), patch(
+                "install_remote_script._windows_known_folder", return_value=documents
+            ):
                 self.assertEqual(_candidate_remote_scripts("Windows", home), expected)
 
     def test_rejects_linux_path_detection(self):
         with self.assertRaisesRegex(InstallerError, "macOS and Windows"):
             _candidate_remote_scripts("Linux", Path("/tmp"))
+
+
+class GraphicalInstallerTests(unittest.TestCase):
+    def test_shortcuts_open_hosted_frontend_and_never_overwrite_existing_files(self):
+        import plistlib
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            home = Path(temp_dir)
+            desktop = home / "Desktop"
+            desktop.mkdir()
+            mac = installer_gui.create_shortcut("Darwin", home)
+            self.assertEqual(plistlib.loads(mac.read_bytes())["URL"], installer_gui.FRONTEND_URL)
+            with patch("installer_gui._windows_known_folder", return_value=desktop):
+                windows = installer_gui.create_shortcut("Windows", home)
+                self.assertIn("URL=" + installer_gui.FRONTEND_URL, windows.read_text())
+                with self.assertRaisesRegex(InstallerError, "already exists"):
+                    installer_gui.create_shortcut("Windows", home)
+            self.assertIn("URL=" + installer_gui.FRONTEND_URL, windows.read_text())
+
+    def test_shortcut_failure_does_not_undo_successful_script_install(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            home = Path(temp_dir)
+            remote_scripts = home / "User Library" / "Remote Scripts"
+            remote_scripts.parent.mkdir()
+            source = home / "source.zip"
+            make_archive(source, {"release/__init__.py": "", "release/Mantra.py": "code"})
+            current_release = release("v1", "2026-01-01")
+
+            def download(_url, destination, _context):
+                destination.write_bytes(source.read_bytes())
+
+            with patch("installer_gui.platform.system", return_value="Darwin"), patch(
+                "installer_gui.Path.home", return_value=home
+            ), patch("installer_gui._candidate_remote_scripts", return_value=remote_scripts), patch(
+                "installer_gui.fetch_latest_stable_release", return_value=current_release
+            ), patch("installer_gui._download_archive", side_effect=download):
+                tag, target, warning = installer_gui.install(True)
+            self.assertEqual(tag, "v1")
+            self.assertTrue((target / "Mantra.py").exists())
+            self.assertIn("Could not create the desktop shortcut", warning)
 
 
 if __name__ == "__main__":
