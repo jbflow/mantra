@@ -1,0 +1,55 @@
+# Versioning and Release Policy
+
+Mantra is made of several repositories. Each one is versioned independently with [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The frontend release is the user-facing Mantra version.
+
+## Components
+
+| Repository | Package | Version source |
+|---|---|---|
+| `mantra-fe` | Frontend app | `package.json` `version` (user-facing Mantra version) |
+| `mantra-remote-script` | Ableton Live Remote Script | `version.py` `__version__` |
+| `mantra-engine` | Transcript and intent engine | `package.json` `version` |
+| `musical-intent-protocol` (MIP) | Intent schema | `package.json` `version` |
+
+## What each bump means
+
+- **Major:** a breaking change to the protocol or to a public API.
+- **Minor:** new commands or intents, backwards compatible.
+- **Patch:** fixes only.
+
+## Protocol version
+
+`PROTOCOL_VERSION` in `mantra-remote-script/version.py` is separate from the package version. It only changes when the wire protocol changes incompatibly. The Remote Script reports both `scriptVersion` and `protocolVersion` in the `auth_challenge` message.
+
+## Compatibility manifest
+
+`mantra-fe/src/domains/compatibility/compatibility.json` records which component versions the frontend supports:
+
+- `remoteScript.range`: the supported Remote Script version range. The frontend does not check this against the handshake yet.
+- `remoteScript.protocolVersion`: the protocol version the frontend speaks.
+- `engine` and `musicalIntentProtocol`: the versions pinned in `package.json`.
+
+`mantra-fe/tests/domains/compatibility/manifest.test.ts` fails the build if the `engine` or `musicalIntentProtocol` values disagree with the `package.json` git tags or the `package-lock.json` versions. When you bump a pinned dependency, update the manifest in the same change.
+
+## Tag convention
+
+Every repository uses the same tag scheme:
+
+| Tag | Cut from | Meaning |
+|---|---|---|
+| `vX.Y.Z-alpha.N` | Legacy history | Retagged pre-policy releases. |
+| `vX.Y.Z-beta.N` | `dev` | Public beta builds. |
+| `vX.Y.Z` | `main` | Stable public release. |
+
+Legacy releases are retagged as alpha. The first stable release is `1.0.0`, cut from `main`.
+
+Current legacy tags:
+
+- `mantra-remote-script`: `v0.1.0`, `v0.2.0`.
+- `mantra-engine`: `v0.1.0`. `v0.2.0-beta.1` is already tagged.
+- `musical-intent-protocol`: `v0.3.1`.
+- `mantra-fe`: no version tags. It has only `archive/*` and `v0-legacy-react`.
+
+Do not move or delete a tag until the component that depends on it has been pinned to its replacement. Tags under `archive/*`, `v0-legacy-react` and `legacy-parser-final` are kept as they are.
+
+Annotated tags point to a commit object. To resolve the commit, use `git rev-parse <tag>^{commit}`.
