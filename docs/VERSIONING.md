@@ -43,13 +43,13 @@ Every repository uses the same tag scheme:
 
 Legacy releases are retagged as alpha. The first stable release is `1.0.0`, cut from `main`.
 
-Current legacy tags:
+Legacy releases have been retagged as alpha, and the originals removed:
 
-- `mantra-remote-script`: `v0.1.0`, `v0.2.0`.
-- `mantra-engine`: `v0.1.0`. `v0.2.0-beta.1` is already tagged.
+- `mantra-remote-script`: `v0.1.0-alpha.1`, `v0.2.0-alpha.1`.
+- `mantra-engine`: `v0.1.0-alpha.1`, `v0.2.0-beta.1`.
 - `musical-intent-protocol`: `v0.3.1`.
-- `mantra-fe`: no version tags. It has only `archive/*` and `v0-legacy-react`.
+- `mantra-fe`: no version tags yet.
 
-Do not move or delete a tag until the component that depends on it has been pinned to its replacement. Tags under `archive/*`, `v0-legacy-react` and `legacy-parser-final` are kept as they are.
+Do not move a published tag. To correct a release, cut a new version. Tags under `archive/*`, `v0-legacy-react` and `legacy-parser-final` are kept as they are.
 
 Annotated tags point to a commit object. To resolve the commit, use `git rev-parse <tag>^{commit}`.
