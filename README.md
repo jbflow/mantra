@@ -63,7 +63,7 @@ connect it.
 ## Install, run, test, and contribute
 
 - **Install:** the [installation guide](docs/INSTALLATION.md) covers the install popup and pairing.
-  The web app installs the Remote Script for you; there is no separate installer.
+  The web app installs the Remote Script for you.
 - **Run:** open the hosted app, pair it with Live, and see [getting started](docs/GETTING_STARTED.md).
   To run the frontend from source, see the [contributor guide](docs/CONTRIBUTING.md#run-the-application-locally).
 - **Test:** this repository has no test suite of its own. Cross-repository tests run from the
