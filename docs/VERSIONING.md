@@ -1,6 +1,6 @@
 # Versioning and Release Policy
 
-Mantra is made of several repositories. Each one is versioned independently with [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The frontend release is the user-facing Mantra version.
+Mantra is made of several repositories. Each one is versioned independently with [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The frontend release is the user-facing Mantra version. For the step-by-step release process, see [RELEASING.md](./RELEASING.md).
 
 ## Components
 
@@ -25,7 +25,7 @@ Mantra is made of several repositories. Each one is versioned independently with
 
 `mantra-fe/src/domains/compatibility/compatibility.json` records which component versions the frontend supports:
 
-- `remoteScript.range`: the supported Remote Script version range. The frontend does not check this against the handshake yet.
+- `remoteScript.range`: the supported Remote Script version range. The frontend checks the `scriptVersion` from the handshake against this range and shows the matching update or incompatibility message.
 - `remoteScript.protocolVersion`: the protocol version the frontend speaks.
 - `engine` and `musicalIntentProtocol`: the versions pinned in `package.json`.
 
@@ -38,18 +38,20 @@ Every repository uses the same tag scheme:
 | Tag | Cut from | Meaning |
 |---|---|---|
 | `vX.Y.Z-alpha.N` | Legacy history | Retagged pre-policy releases. |
-| `vX.Y.Z-beta.N` | `dev` | Public beta builds. |
+| `vX.Y.Z-beta` or `vX.Y.Z-beta.N` | `dev` | Public prerelease builds. The current release candidate is `v0.5.0-beta`. |
 | `vX.Y.Z` | `main` | Stable public release. |
 
-Legacy releases are retagged as alpha. The first stable release is `1.0.0`, cut from `main`.
+Legacy releases are retagged as alpha. A stable version is chosen when a beta is promoted from `main`.
+
+Release workflows enforce the channel. `dev` publishes only prerelease versions, and `main` publishes only stable versions with no prerelease suffix.
 
 Legacy releases have been retagged as alpha, and the originals removed:
 
-- `mantra-remote-script`: `v0.1.0-alpha.1`, `v0.2.0-alpha.1`.
+- `mantra-remote-script`: `v0.1.0-alpha.1`, `v0.2.0-alpha.1` (retagged). `v0.4.0` and `v0.4.1` are published Sprint 4 releases and are kept as they are. `0.5.0-beta` supersedes them.
 - `mantra-engine`: `v0.1.0-alpha.1`, `v0.2.0-beta.1`.
 - `musical-intent-protocol`: `v0.3.1`.
 - `mantra-fe`: no version tags yet.
 
-Do not move a published tag. To correct a release, cut a new version. Tags under `archive/*`, `v0-legacy-react` and `legacy-parser-final` are kept as they are.
+Do not move a published tag. To correct a release, cut a new version. Tags under `archive/*`, `v0-legacy-react`, `legacy-parser-final`, and `legacy/installer-final` are kept as they are. `legacy/installer-final` marks the final state of the retired `mantra/installer/` folder, so it can be recovered.
 
 Annotated tags point to a commit object. To resolve the commit, use `git rev-parse <tag>^{commit}`.

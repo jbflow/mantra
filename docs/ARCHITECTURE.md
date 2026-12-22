@@ -18,7 +18,7 @@ Mantra Engine (TypeScript library)
   - context / Last Musical Object (LMO)
   - MIP validation and normalization
           |
-          | validated MIP intents over localhost WebSocket
+          | validated MIP intents over WebSocket
           v
 Mantra Remote Script (inside Ableton Live)
   - reads Live state
@@ -30,9 +30,10 @@ Ableton Live session
 ```
 
 The Engine does not run as a separate server and does not own network transport. The frontend
-directly connects to the Remote Script. The Remote Script binds its socket to `127.0.0.1` on the
-first available port from `39031` to `39038`. The published frontend origin is allowed by the
-Remote Script, as are local development origins.
+directly connects to the Remote Script. The Remote Script binds its socket to all IPv4 interfaces
+(`0.0.0.0`) on the first available port from `39031` to `39038`, so devices on the local network can
+reach it. It checks the request origin as defense in depth, but origin is not authentication. The
+frontend is authenticated by pairing (a six-digit code) or by a remembered browser's key.
 
 ## Responsibilities
 
@@ -56,7 +57,7 @@ package.
 
 The browser receives session snapshots from Live. The Engine uses them for object resolution and
 context; these snapshots are not a separate database or cloud service. The Remote Script's socket
-listener is loopback-only rather than a network-accessible server.
+listener is reachable by devices on the local network, and it is not a cloud service.
 
 ## Testing boundary
 
