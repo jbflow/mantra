@@ -1,6 +1,6 @@
 # Versioning and Release Policy
 
-Mantra is made of several repositories. Each one is versioned independently with [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The frontend release is the user-facing Mantra version.
+Mantra is made of several repositories. Each one is versioned independently with [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The frontend release is the user-facing Mantra version. For the step-by-step release process, see [RELEASING.md](./RELEASING.md).
 
 ## Components
 
@@ -25,7 +25,7 @@ Mantra is made of several repositories. Each one is versioned independently with
 
 `mantra-fe/src/domains/compatibility/compatibility.json` records which component versions the frontend supports:
 
-- `remoteScript.range`: the supported Remote Script version range. The frontend does not check this against the handshake yet.
+- `remoteScript.range`: the supported Remote Script version range. The frontend checks the `scriptVersion` from the handshake against this range and shows the matching update or incompatibility message.
 - `remoteScript.protocolVersion`: the protocol version the frontend speaks.
 - `engine` and `musicalIntentProtocol`: the versions pinned in `package.json`.
 
@@ -47,7 +47,7 @@ Release workflows enforce the channel. `dev` publishes only prerelease versions,
 
 Legacy releases have been retagged as alpha, and the originals removed:
 
-- `mantra-remote-script`: `v0.1.0-alpha.1`, `v0.2.0-alpha.1`.
+- `mantra-remote-script`: `v0.1.0-alpha.1`, `v0.2.0-alpha.1` (retagged). `v0.4.0` and `v0.4.1` are published Sprint 4 releases and are kept as they are. `0.5.0-beta` supersedes them.
 - `mantra-engine`: `v0.1.0-alpha.1`, `v0.2.0-beta.1`.
 - `musical-intent-protocol`: `v0.3.1`.
 - `mantra-fe`: no version tags yet.
