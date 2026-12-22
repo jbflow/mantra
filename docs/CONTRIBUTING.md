@@ -35,7 +35,7 @@ core development.
 
 ## Development prerequisites
 
-- For the frontend: Node.js 20+ and npm (`npm ci`, `npm run dev` in `mantra-fe/`).
+- For the frontend: Node.js 22 (the version CI uses) and npm (`npm ci`, `npm run dev` in `mantra-fe/`).
 - For Engine development: Node.js 18+ and npm (`npm ci` in `mantra-engine/`).
 - For MIP development: Node.js/npm.
 - For local Python tests: Python 3 and the component's requirements file.
@@ -71,7 +71,7 @@ hosted site; localhost is treated as a secure context by modern browsers.
 | Engine | `npm ci`; `npm test`; `npm run build` |
 | Frontend | `npm ci`; `npm test`; `npm run build` |
 | LiveAPI-mock | `python -m pip install -r requirements.txt`; `python -m pip install -e .`; `python -m pytest tests -v` |
-| Remote Script | Put LiveAPI-mock on `PYTHONPATH`, install `requirements-test.txt`, then run `python -m pytest --import-mode=importlib --rootdir=tests tests -v` |
+| Remote Script | Put LiveAPI-mock on `PYTHONPATH`, install `requirements-test.txt`, then run `python -m pytest --import-mode=importlib --rootdir=tests tests -v`. Without the mock, the Live-dependent tests are skipped, not failed, so check the summary for skips. |
 | NLP experiment | Follow its README; data generation, unit tests, training, export, and evaluation are separate steps. |
 
 ## Run the Docker testing suite

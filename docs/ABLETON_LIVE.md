@@ -22,8 +22,9 @@ location configured in your Live preferences.
    and contains `__init__.py` and `Mantra.py`, then restart Live.
 
 The Remote Script starts a WebSocket server on the first available local port from `39031` through
-`39038`. It binds to `127.0.0.1`. The frontend starts at `ws://localhost:39031` and tries the
-remaining default ports if necessary.
+`39038`. It binds to `127.0.0.1`. When the script loads, Live's status bar shows
+`websocket opened at <IP>:<port>` once, which confirms the port in use. The frontend starts at
+`ws://localhost:39031` and tries the remaining default ports if necessary.
 
 ## 3. Open the app, pair, and connect
 

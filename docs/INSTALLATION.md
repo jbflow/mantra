@@ -20,9 +20,10 @@ Node.js, Docker, administrator rights, or an LLM service.
 ## Install from the app
 
 1. Open [musicmantra.app](https://musicmantra.app) in Chrome.
-2. Look for the **install popup**. It appears on your first visit and whenever the installed script
-   is missing or out of date. If the installed script is already compatible, no popup appears and
-   you can skip to [Pair the app with Live](#pair-the-app-with-live).
+2. Look for the **install popup**. It appears on your first visit when the app cannot reach Live, and
+   whenever the installed script is older than this version of Mantra supports. If the installed
+   script is already compatible, no popup appears and you can skip to
+   [Pair the app with Live](#pair-the-app-with-live).
 3. Read the popup, which states whether the script is missing or out of date, and where it will be
    installed. Choose the install action.
 4. In Chrome, a folder picker opens. Choose your `Remote Scripts` folder, usually
@@ -95,6 +96,10 @@ shortcut** menu item if available.
   supported for this Ableton integration.
 - **Browser:** Google Chrome is the target. Chromium-based browsers can use the folder picker.
   Safari and Firefox are not supported for the install flow yet.
+- **Phones and tablets:** The app adapts to a phone screen. On a phone the install popup is replaced
+  by a notice that the Remote Script must be installed on the computer running Live. Phones cannot
+  connect to Live yet, because the script accepts connections only from the computer it runs on.
+  Install and pair from a computer.
 - **User Library:** Live's User Library can be moved. Use the location set in Live's preferences if
   it differs from the default.
 - **Testing:** Automated tests use a Live API mock, not Ableton Live. Real compatibility requires
