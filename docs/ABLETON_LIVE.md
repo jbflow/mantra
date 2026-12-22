@@ -27,7 +27,7 @@ remaining default ports if necessary.
 
 ## 3. Open the app, pair, and connect
 
-Open [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com) in Chrome. The app's default
+Open [musicmantra.app](https://musicmantra.app) in Chrome. The app's default
 connection is `ws://localhost:39031`. The app asks for a six-digit pairing code the first time it
 connects to a new browser. Enter the code shown in Live's message bar. Pairing does not need any
 approval inside Live. Wait for Live state to synchronize; the app needs a valid state snapshot before

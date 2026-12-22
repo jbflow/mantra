@@ -10,7 +10,7 @@ Node.js, Docker, administrator rights, or an LLM service.
   tested. See [Platform and version limits](#platform-and-version-limits).
 - Google Chrome, which is the recommended browser. Chromium-based browsers can also use the folder
   picker described below. Other browsers get guided manual steps.
-- Internet access to load the hosted app at [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com).
+- Internet access to load the hosted app at [musicmantra.app](https://musicmantra.app).
 - Live's User Library location. The default on macOS is usually
   `~/Music/Ableton/User Library`. The script goes in its `Remote Scripts` folder. If your User
   Library is somewhere else, use that location instead.
@@ -19,7 +19,7 @@ Node.js, Docker, administrator rights, or an LLM service.
 
 ## Install from the app
 
-1. Open [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com) in Chrome.
+1. Open [musicmantra.app](https://musicmantra.app) in Chrome.
 2. Look for the **install popup**. It appears on your first visit and whenever the installed script
    is missing or out of date. If the installed script is already compatible, no popup appears and
    you can skip to [Pair the app with Live](#pair-the-app-with-live).
@@ -70,7 +70,7 @@ After the install finishes and you have restarted Live:
 
 1. In Live, confirm **Mantra** is selected in Preferences > Link, Tempo & MIDI > Control Surface, with
    no load error shown.
-2. Open the [Mantra app](https://mantra.taoflowaudio.com) and pair it with Live as described above.
+2. Open the [Mantra app](https://musicmantra.app) and pair it with Live as described above.
 3. Confirm the app reports a Live connection and current session state.
 4. Use a simple supported command, then confirm the result in Live.
 

@@ -42,12 +42,12 @@ Live installation.
 
 ## Quickstart (If you've done this sort of thing before)
 
-- **Open Mantra** — [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com)
+- **Open Mantra** — [musicmantra.app](https://musicmantra.app)
 - **Download the Remote Script** — [Latest release](https://github.com/jbflow/mantra-remote-script/releases/latest)
 
 ## Try Mantra
 
-- **Open the hosted application:** [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com)
+- **Open the hosted application:** [musicmantra.app](https://musicmantra.app)
 - **Install the Ableton Remote Script:** the web app offers to install it for you; follow the
   [installation guide](docs/INSTALLATION.md).
 - **Start using it:** follow the [getting-started guide](docs/GETTING_STARTED.md).

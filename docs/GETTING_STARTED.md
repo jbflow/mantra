@@ -9,7 +9,7 @@ second copy of the frontend.
    [installation guide](INSTALLATION.md).
 2. In Ableton Live, enable **Mantra** as a Control Surface using the
    [Ableton Live connection guide](ABLETON_LIVE.md).
-3. Open [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com) in a supported desktop browser.
+3. Open [musicmantra.app](https://musicmantra.app) in a supported desktop browser.
 4. Allow microphone access if you want voice input. You can also use text input and the available
    MIDI/workflow controls.
 5. Pair the app with Live when prompted, then check that the app shows a Live connection and
