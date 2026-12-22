@@ -26,9 +26,11 @@ Node.js, Docker, administrator rights, or an LLM service.
    [Pair the app with Live](#pair-the-app-with-live).
 3. Read the popup, which states whether the script is missing or out of date, and where it will be
    installed. Choose the install action.
-4. In Chrome, a folder picker opens. Choose your `Remote Scripts` folder, usually
-   `~/Music/Ableton/User Library/Remote Scripts`. Chrome asks for permission to change files in that
-   folder. Allow it. The app then writes a `Mantra` folder there.
+4. In Chrome, a folder picker opens in your Music folder, where Live's User Library lives. Go to
+   `Ableton/User Library/Remote Scripts`, usually `~/Music/Ableton/User Library/Remote Scripts`.
+   Chrome asks for permission to change files in that folder. Allow it. The app then writes a
+   `Mantra` folder there. Chrome remembers the folder you chose, so later installs and updates open
+   in the same place.
 5. Wait for the popup to report that the install is complete. The app checks the package before it
    installs it.
 6. Quit Live if it is running, then start it again. A restart is required for an installed or updated
