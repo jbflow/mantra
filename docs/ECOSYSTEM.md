@@ -19,7 +19,7 @@ not implied by those links.
 | Browser speech recognition | Optional runtime browser API | The frontend's Web Speech option uses `SpeechRecognition` / `webkitSpeechRecognition`; it captures microphone input and returns transcript segments/alternatives. | Built into supported browsers, not a Mantra package. Provider behavior and audio handling are browser-dependent and may involve external recognition services. Requires HTTPS for the hosted app and microphone permission. |
 | Browser Whisper | Optional runtime package/model | The frontend can load `@huggingface/transformers` on demand and run the pinned English Whisper model locally in the browser. The Engine uses its transcript like other recognition input. | Model assets are fetched from Hugging Face and matching ONNX WebAssembly assets from jsDelivr when needed; browser cache/storage and local compute affect use. A model download is external network access; inference is in-browser. It is not a server-side/LLM API. |
 | Bumblebee hotword package | Optional runtime package | `bumblebee-hotword` is dynamically imported by the frontend's `WakeWordDetector` for audio wake-word detection. It is distinct from speech-to-text and the Mantra wake-word research repo. | Declared as a Git dependency (`github:jaxcore/bumblebee-hotword`) and loads worker files from the frontend site. It uses microphone audio when enabled. Its own implementation and privacy behavior are governed by that dependency; review its source before relying on it. |
-| [Hosted frontend](https://mantra.taoflowaudio.com) | Supporting service / deployment | Serves the browser app; the current runtime path does not show a Mantra application backend. | The frontend README describes static export and Cloudflare Pages settings, but no deployment workflow or Cloudflare config was found in the checked-out frontend. Hosting provider/configuration should therefore be treated as unverified. |
+| [Hosted frontend](https://mantra.taoflowaudio.com) | Supporting service / deployment | Serves the browser app; the current runtime path does not show a Mantra application backend. | The frontend is built as a static export to `out/`. Hosting provider and deployment configuration are not documented in these repos and should be treated as unverified. |
 
 ## NLP, speech, and privacy
 
@@ -110,10 +110,9 @@ image tags and OS package versions are not pinned to immutable digests.
 - The Engine includes a Live log reading utility; the frontend includes diagnostics and test
   fixtures; MIP includes schemas/examples; NLP and wakeword include dataset/training/evaluation
   tools. These tools are development/research resources, not required services for app use.
-- The frontend config enables static export to `out/`, and its README describes Cloudflare Pages
-  settings. No deployment config was present in the checked-out frontend, so this documentation
-  does not claim that a specific provider currently deploys the hosted URL. The README also notes
-  that builds need network access for Google Fonts and Git dependencies.
+- The frontend config enables static export to `out/`. Deployment is intentionally not documented
+  in these repos, so this documentation does not claim which provider currently deploys the hosted
+  URL. The frontend README covers the build, including its network needs.
 - No Mantra-hosted database, account system, LLM provider, or application API is represented in
   the inspected runtime architecture.
 
