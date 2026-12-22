@@ -31,8 +31,9 @@ Ableton Live session
 
 The Engine does not run as a separate server and does not own network transport. The frontend
 directly connects to the Remote Script. The Remote Script binds its socket to `127.0.0.1` on the
-first available port from `39031` to `39038`. The published frontend origin is allowed by the
-Remote Script, as are local development origins.
+first available port from `39031` to `39038`. It checks the request origin as defense in depth, but
+origin is not authentication. The frontend is authenticated by pairing (a six-digit code) or by a
+remembered browser's key.
 
 ## Responsibilities
 
