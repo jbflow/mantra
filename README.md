@@ -25,7 +25,7 @@ already implemented.
 
 The current application is a browser frontend that imports Mantra Engine in the same process.
 The Engine interprets text and speech transcripts using rule-based parsing and produces validated
-Musical Intent Protocol (MIP) intents. The frontend sends those intents over a loopback WebSocket
+Musical Intent Protocol (MIP) intents. The frontend sends those intents over a WebSocket
 to the Mantra Remote Script running inside Ableton Live. The Remote Script reads Live state and
 executes supported actions.
 

@@ -21,10 +21,11 @@ location configured in your Live preferences.
 5. If Mantra is missing from the list, quit Live, confirm the installed folder is named `Mantra`
    and contains `__init__.py` and `Mantra.py`, then restart Live.
 
-The Remote Script starts a WebSocket server on the first available local port from `39031` through
-`39038`. It binds to `127.0.0.1`. When the script loads, Live's status bar shows
-`websocket opened at <IP>:<port>` once, which confirms the port in use. The frontend starts at
-`ws://localhost:39031` and tries the remaining default ports if necessary.
+The Remote Script starts a WebSocket server on the first available port from `39031` through
+`39038`. It binds to all IPv4 interfaces (`0.0.0.0`), so other devices on the local network can
+reach it. When the script loads, Live's status bar shows
+`websocket opened at <IP>:<port>` once, which confirms the port and the computer's LAN address. The
+frontend starts at `ws://localhost:39031` and tries the remaining default ports if necessary.
 
 ## 3. Open the app, pair, and connect
 
@@ -37,8 +38,9 @@ it can safely resolve many commands.
 Chrome may ask permission for the hosted app to access local software or devices on your computer.
 Allow it, or the app cannot reach the script.
 
-The Remote Script listens only on the loopback address. It does not expose the WebSocket listener to
-other network interfaces, and it runs no command until the browser is paired or authenticated.
+The Remote Script accepts connections from other devices on the local network. It runs no command
+until the browser is paired or authenticated, and it does not expose anything beyond the WebSocket
+listener.
 
 ## 4. Verify
 
@@ -68,7 +70,7 @@ version and operating system if the real integration differs.
   discards in-memory authentication state. Remembered public keys stay on your computer.
 - **Origin checks:** The script checks the request origin as defense in depth. Origin is not
   authentication; the pairing code and remembered-device keys are.
-- **Transport:** The connection uses plain `ws://` on localhost, with no TLS. Remote devices are not
-  supported.
+- **Transport:** The connection uses plain `ws://`, with no TLS. The script accepts devices on the
+  local network, so pairing is the gate.
 - **Limits:** This does not protect against privileged malware or untrusted code already running as
   your user account.
