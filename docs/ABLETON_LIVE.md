@@ -53,9 +53,10 @@ version and operating system if the real integration differs.
 
 - **Pairing code:** The code is a random six-digit number. It is single-use and expires five minutes
   after it is requested. Only one new browser can be paired in each five-minute window.
-- **Lockout:** Five wrong attempts disable the current code and clear it. You cannot request a new
-  code until that five-minute window ends. The lockout applies to that window only; it does not carry
-  into the next one.
+- **Lockout:** Five wrong attempts across codes lock pairing. The failure count carries over when a
+  new code is requested, so requesting a new code does not reset it. The first lockout lasts five
+  minutes, and each consecutive lockout doubles the wait, up to one hour. A successful pairing clears
+  the count. The count is kept in memory, so restarting Live clears it.
 - **Remembered browsers:** After pairing, the browser keeps a private key that cannot be exported. Live
   stores only the browser's device ID and public key, in `~/.mantra/remembered-devices.json`. A
   remembered browser reconnects without a code.
