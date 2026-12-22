@@ -38,10 +38,12 @@ Every repository uses the same tag scheme:
 | Tag | Cut from | Meaning |
 |---|---|---|
 | `vX.Y.Z-alpha.N` | Legacy history | Retagged pre-policy releases. |
-| `vX.Y.Z-beta.N` | `dev` | Public beta builds. |
+| `vX.Y.Z-beta` or `vX.Y.Z-beta.N` | `dev` | Public prerelease builds. The current release candidate is `v0.5.0-beta`. |
 | `vX.Y.Z` | `main` | Stable public release. |
 
-Legacy releases are retagged as alpha. The first stable release is `1.0.0`, cut from `main`.
+Legacy releases are retagged as alpha. A stable version is chosen when a beta is promoted from `main`.
+
+Release workflows enforce the channel. `dev` publishes only prerelease versions, and `main` publishes only stable versions with no prerelease suffix.
 
 Legacy releases have been retagged as alpha, and the originals removed:
 
