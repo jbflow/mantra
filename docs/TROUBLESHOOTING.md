@@ -2,8 +2,12 @@
 
 ## The install popup does not appear
 
-The popup appears on your first visit and when the installed script is missing or out of date. If
-the script is already compatible, no popup is expected. Reload the app in Chrome and try again.
+The popup appears on your first visit when the app cannot reach Live, and when the installed script
+is older than this version of Mantra supports. If the script is already compatible, no popup is
+expected. Reload the app in Chrome and try again.
+
+On a phone, the popup is replaced by a notice that the Remote Script must be installed on the
+computer running Live. Install the script from that computer.
 
 ## The browser cannot choose the Remote Scripts folder
 
@@ -24,8 +28,9 @@ folder inside your User Library, not the User Library itself or an existing `Man
   recent connection.
 - The code is single-use and expires five minutes after it is requested. Reconnect from the app to
   request a new one.
-- Five wrong attempts disable the current code. Wait until its five-minute window ends, then
-  reconnect to request a new code. See [Pairing and security](ABLETON_LIVE.md#pairing-and-security).
+- Five wrong attempts disable the current code and start a lockout. The first lockout lasts five
+  minutes; each repeated lockout doubles the wait, up to one hour. When it ends, reconnect to request
+  a new code. See [Pairing and security](ABLETON_LIVE.md#pairing-and-security).
 - A paired browser does not need a code again. If it stops connecting, check whether its entry was
   removed from `~/.mantra/remembered-devices.json`. If it was, pair again with a new code.
 
@@ -44,7 +49,8 @@ folder inside your User Library, not the User Library itself or an existing `Man
 - Confirm Live is running and **Mantra** is selected as a Control Surface.
 - Wait for Live to load the script, then refresh the hosted app.
 - Check whether another process is using ports `39031` through `39038`; the script uses the first
-  available port in that range.
+  available port in that range. Live's status bar shows the port it opened (`websocket opened at
+  <IP>:<port>`) when the script loads.
 - Allow Chrome's request for access to local software or devices, if it appears. Also confirm that
   security software is not blocking local WebSocket connections.
 - For a custom port, update the app's endpoint setting. The default is `ws://localhost:39031`.
