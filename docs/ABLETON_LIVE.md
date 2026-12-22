@@ -62,7 +62,8 @@ version and operating system if the real integration differs.
   the count. The count is kept in memory, so restarting Live clears it.
 - **Remembered browsers:** After pairing, the browser keeps a private key that cannot be exported. Live
   stores only the browser's device ID and public key, in `~/.mantra/remembered-devices.json`. A
-  remembered browser reconnects without a code.
+  remembered browser reconnects without a code. Only a remembered browser connects on page load; an
+  unpaired browser waits for you to press Connect.
 - **Revoking a browser:** Remove its entry from `~/.mantra/remembered-devices.json`. Delete the file to
   forget all remembered browsers.
 - **One active connection:** A newly authenticated browser replaces the previous active session.
