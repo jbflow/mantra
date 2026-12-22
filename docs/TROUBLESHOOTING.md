@@ -53,6 +53,9 @@ folder inside your User Library, not the User Library itself or an existing `Man
   <IP>:<port>`) when the script loads.
 - Allow Chrome's request for access to local software or devices, if it appears. Also confirm that
   security software is not blocking local WebSocket connections.
+- The app connects on its own only in a browser that is already paired. If Live is closed, the app
+  tries each port in the range in quick succession, makes three passes in total (about 24 attempts,
+  a few seconds), then stops and shows an error. Press Connect to try again.
 - For a custom port, update the app's endpoint setting. The default is `ws://localhost:39031`.
 - If the app connects but has no session state, wait for a snapshot or restart the control surface.
 
