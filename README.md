@@ -102,6 +102,9 @@ fully local. The experimental NLP classifier and private wake-word training proj
 production dependencies. Current limitations and network/data use are documented in the
 [ecosystem reference](docs/ECOSYSTEM.md).
 
+Music Mantra is an independent project. It is not affiliated with, endorsed by, or sponsored by
+Ableton AG. Ableton and Ableton Live are trademarks of Ableton AG.
+
 The project has not verified every Ableton Live release, operating system, or computer. Mantra supports
 Ableton Live 12.3 or later on macOS. Windows has not been verified, and Live 13 has not been tested.
 The offline mock is derived from third-party Live API stubs, which is not proof of compatibility with
