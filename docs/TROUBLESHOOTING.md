@@ -1,41 +1,43 @@
 # Troubleshooting
 
-## The installer says there is no stable release
+## The install popup does not appear
 
-The installer deliberately downloads only a published, non-prerelease release from the
-[Remote Script releases page](https://github.com/jbflow/mantra-remote-script/releases). Check that
-a stable release is available there and try again; do not switch to a development branch.
+The popup appears on your first visit and when the installed script is missing or out of date. If
+the script is already compatible, no popup is expected. Reload the app in Chrome and try again.
 
-## The installer cannot reach GitHub
+## The browser cannot choose the Remote Scripts folder
 
-If GitHub cannot be reached because Python reports a certificate verification error, repair the
-Python installation's trusted certificate store and retry. Do not turn off TLS certificate checks.
+Use Google Chrome, or another Chromium-based browser, for the folder picker. In other browsers, follow
+the guided manual steps in the install popup. When you choose a folder, pick the `Remote Scripts`
+folder inside your User Library, not the User Library itself or an existing `Mantra` folder.
 
-## The installer cannot find Ableton's folder
+## The install did not complete
 
-Ableton Live's User Library may be in a custom location. In Live, find the User Library path in
-Preferences/Settings, then rerun the installer and enter its `Remote Scripts` directory. You can
-also pass that full path with `--remote-scripts-dir`.
+- Quit Live before installing, then try again.
+- Allow Chrome's permission request to change files in the `Remote Scripts` folder.
+- Move personal files out of any existing `Mantra` folder. An update replaces that folder.
+- If Live's User Library is in a custom location, use that location. Check Live's preferences for it.
 
-Do not grant administrator access to work around an incorrect path. Install into your own User
-Library, not the system application bundle.
+## The pairing code was rejected or the popup is locked
 
-## The installer refuses an existing `Mantra` folder
-
-The installer protects existing and manually modified folders. It will update a folder only when
-its `.mantra-install.json` manifest matches the files installed by the previous run. Preserve or
-back up the folder, then move it out of `Remote Scripts` yourself before installing. Unrelated
-Remote Script folders are not changed.
+- Enter the six-digit code shown in Live's message bar. It is the code requested by the app's most
+  recent connection.
+- The code is single-use and expires five minutes after it is requested. Reconnect from the app to
+  request a new one.
+- Five wrong attempts disable the current code. Wait until its five-minute window ends, then
+  reconnect to request a new code. See [Pairing and security](ABLETON_LIVE.md#pairing-and-security).
+- A paired browser does not need a code again. If it stops connecting, check whether its entry was
+  removed from `~/.mantra/remembered-devices.json`. If it was, pair again with a new code.
 
 ## Mantra is missing in Live's Control Surface list
 
+- Restart Live after the install finishes.
 - Check the folder is named exactly `Mantra` and is directly inside `User Library/Remote Scripts`.
 - Check that `__init__.py` and `Mantra.py` are present inside it.
-- Confirm the archive installation completed, then restart Live.
 - Check Live's `Log.txt` for script import errors. Its path varies by operating system and Live
   version.
-- Compatibility with every Live release has not been verified. Include your exact Live version in
-  a bug report.
+- Mantra supports Ableton Live 12.3 or later. Live 13 has not been tested. Include your exact Live
+  version in a bug report.
 
 ## The app cannot connect to Live
 
@@ -43,8 +45,8 @@ Remote Script folders are not changed.
 - Wait for Live to load the script, then refresh the hosted app.
 - Check whether another process is using ports `39031` through `39038`; the script uses the first
   available port in that range.
-- Confirm the browser is allowed to access `localhost` and that security software is not blocking
-  local WebSocket connections.
+- Allow Chrome's request for access to local software or devices, if it appears. Also confirm that
+  security software is not blocking local WebSocket connections.
 - For a custom port, update the app's endpoint setting. The default is `ws://localhost:39031`.
 - If the app connects but has no session state, wait for a snapshot or restart the control surface.
 

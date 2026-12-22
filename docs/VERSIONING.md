@@ -50,6 +50,6 @@ Legacy releases have been retagged as alpha, and the originals removed:
 - `musical-intent-protocol`: `v0.3.1`.
 - `mantra-fe`: no version tags yet.
 
-Do not move a published tag. To correct a release, cut a new version. Tags under `archive/*`, `v0-legacy-react` and `legacy-parser-final` are kept as they are.
+Do not move a published tag. To correct a release, cut a new version. Tags under `archive/*`, `v0-legacy-react`, `legacy-parser-final`, and `legacy/installer-final` are kept as they are. `legacy/installer-final` marks the final state of the retired `mantra/installer/` folder, so it can be recovered.
 
 Annotated tags point to a commit object. To resolve the commit, use `git rev-parse <tag>^{commit}`.

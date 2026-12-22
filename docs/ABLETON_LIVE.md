@@ -6,9 +6,10 @@ is not a separate server.
 
 ## 1. Install the script
 
-Use the [installer guide](INSTALLATION.md) and make sure Live is closed while installing. The
-default location is the `Remote Scripts` directory inside Live's User Library. User Libraries can
-be moved, so use the location configured in your Live preferences.
+Install the script from the app's install popup, as described in the [installation guide](INSTALLATION.md).
+Quit Live before installing, and start it again afterwards. The default location is the
+`Remote Scripts` directory inside Live's User Library. User Libraries can be moved, so use the
+location configured in your Live preferences.
 
 ## 2. Enable the control surface
 
@@ -24,14 +25,19 @@ The Remote Script starts a WebSocket server on the first available local port fr
 `39038`. It binds to `127.0.0.1`. The frontend starts at `ws://localhost:39031` and tries the
 remaining default ports if necessary.
 
-## 3. Open the app and connect
+## 3. Open the app, pair, and connect
 
-Open [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com) in a modern desktop browser. The
-app's default connection is `ws://localhost:39031`. Wait for Live state to synchronize; the app
-needs a valid state snapshot before it can safely resolve many commands.
+Open [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com) in Chrome. The app's default
+connection is `ws://localhost:39031`. The app asks for a six-digit pairing code the first time it
+connects to a new browser. Enter the code shown in Live's message bar. Pairing does not need any
+approval inside Live. Wait for Live state to synchronize; the app needs a valid state snapshot before
+it can safely resolve many commands.
 
-The Remote Script accepts the hosted app origin and local development origins. It does not expose
-the WebSocket listener to other network interfaces.
+Chrome may ask permission for the hosted app to access local software or devices on your computer.
+Allow it, or the app cannot reach the script.
+
+The Remote Script listens only on the loopback address. It does not expose the WebSocket listener to
+other network interfaces, and it runs no command until the browser is paired or authenticated.
 
 ## 4. Verify
 
@@ -42,3 +48,25 @@ the WebSocket listener to other network interfaces.
 Automated tests use the Live API mock. A passing test run is not evidence that the actual Live
 version, callbacks, or control-surface loading works on your computer. Please report the Live
 version and operating system if the real integration differs.
+
+## Pairing and security
+
+- **Pairing code:** The code is a random six-digit number. It is single-use and expires five minutes
+  after it is requested. Only one new browser can be paired in each five-minute window.
+- **Lockout:** Five wrong attempts disable the current code and clear it. You cannot request a new
+  code until that five-minute window ends. The lockout applies to that window only; it does not carry
+  into the next one.
+- **Remembered browsers:** After pairing, the browser keeps a private key that cannot be exported. Live
+  stores only the browser's device ID and public key, in `~/.mantra/remembered-devices.json`. A
+  remembered browser reconnects without a code.
+- **Revoking a browser:** Remove its entry from `~/.mantra/remembered-devices.json`. Delete the file to
+  forget all remembered browsers.
+- **One active connection:** A newly authenticated browser replaces the previous active session.
+- **Closing Live:** Closing Live closes active and pending connections, expires the pending code, and
+  discards in-memory authentication state. Remembered public keys stay on your computer.
+- **Origin checks:** The script checks the request origin as defense in depth. Origin is not
+  authentication; the pairing code and remembered-device keys are.
+- **Transport:** The connection uses plain `ws://` on localhost, with no TLS. Remote devices are not
+  supported.
+- **Limits:** This does not protect against privileged malware or untrusted code already running as
+  your user account.

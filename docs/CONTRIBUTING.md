@@ -58,9 +58,10 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. To test with real Live, install and enable the Remote Script, then
-connect through the frontend's default WebSocket port range. HTTPS is required for microphone
-access on the hosted site; localhost is treated as a secure context by modern browsers.
+Open `http://localhost:3000`. To test with real Live, install the Remote Script from the app's install
+popup (see the [installation guide](../docs/INSTALLATION.md)), enable it in Live, then pair the app
+with the six-digit code shown in Live's message bar. HTTPS is required for microphone access on the
+hosted site; localhost is treated as a secure context by modern browsers.
 
 ## Run component checks
 
