@@ -34,7 +34,7 @@ The Engine receives text/transcript and available Live state from the frontend.
 - **Web Speech API:** Browser-native interface; available only where the browser implements it.
   Depending on browser/provider, speech audio may leave the device for recognition. Mantra does not
   control that service's data handling.
-- **Whisper in the browser:** The frontend pins a Whisper model revision and runs the model using
+- **Whisper in the browser:** The frontend pins a revision for each offered Whisper model and runs the selected model using
   `@huggingface/transformers` plus ONNX WebAssembly. Model/runtime assets are downloaded from
   Hugging Face and jsDelivr when required. Transcription inference is local after download, but
   this option still has external download and browser-cache dependencies.
