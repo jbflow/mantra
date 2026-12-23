@@ -5,15 +5,14 @@ second copy of the frontend.
 
 ## First use
 
-1. Install the Remote Script from the app's install popup, following the
-   [installation guide](INSTALLATION.md).
+1. Install the Remote Script using the [installation guide](INSTALLATION.md).
 2. In Ableton Live, enable **Mantra** as a Control Surface using the
    [Ableton Live connection guide](ABLETON_LIVE.md).
 3. Open [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com) in a supported desktop browser.
 4. Allow microphone access if you want voice input. You can also use text input and the available
    MIDI/workflow controls.
-5. Pair the app with Live when prompted, then check that the app shows a Live connection and
-   synchronized session state before issuing a command.
+5. Check that the app shows a Live connection and synchronized session state before issuing a
+   command.
 
 ## Voice and privacy choices
 

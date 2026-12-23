@@ -48,28 +48,15 @@ Live installation.
 ## Try Mantra
 
 - **Open the hosted application:** [mantra.taoflowaudio.com](https://mantra.taoflowaudio.com)
-- **Install the Ableton Remote Script:** the web app offers to install it for you; follow the
-  [installation guide](docs/INSTALLATION.md).
+- **Install the Ableton Remote Script:** follow the [installation guide](docs/INSTALLATION.md).
 - **Start using it:** follow the [getting-started guide](docs/GETTING_STARTED.md).
 - **Connect Ableton Live:** follow the [Ableton Live connection guide](docs/ABLETON_LIVE.md).
 - **Desktop-style entry point:** copy the matching shortcut from [`desktop/`](desktop/) to your
   Desktop, or install the website as an app from a browser that supports that feature. This opens
   the hosted website; it does not package a second frontend.
 
-These are separate steps: install the Remote Script from the app, enable it in Live, open the web
-app, and pair and connect the app to Live. Installing the script alone does not start the web app or
-connect it.
-
-## Install, run, test, and contribute
-
-- **Install:** the [installation guide](docs/INSTALLATION.md) covers the install popup and pairing.
-  The web app installs the Remote Script for you.
-- **Run:** open the hosted app, pair it with Live, and see [getting started](docs/GETTING_STARTED.md).
-  To run the frontend from source, see the [contributor guide](docs/CONTRIBUTING.md#run-the-application-locally).
-- **Test:** this repository has no test suite of its own. Cross-repository tests run from the
-  `mantra-docker` checkout with `make test`. See [running the Docker testing suite](docs/CONTRIBUTING.md#run-the-docker-testing-suite).
-- **Contribute:** see the [contributor guide](docs/CONTRIBUTING.md) for repositories, local setup, and
-  the contribution flow.
+These are four separate steps: install the Remote Script, enable it in Live, open the web app, and
+connect the app to Live. Installing the script alone does not start the web app or connect it.
 
 ## Developers
 
@@ -87,11 +74,18 @@ The [architecture guide](docs/ARCHITECTURE.md) explains how these components fit
 Curious about what goes on behind the scenes? Follow the
 [White Rabbit 🐇](https://github.com/jbflow/mantra-fe).
 
-## Documentation
+## Guides
 
-The [documentation index](docs/README.md) separates user guides (installing, using, and
-troubleshooting Mantra with Ableton Live) from developer guides (architecture, ecosystem,
-contributing, versioning, and the roadmap).
+| Guide | For |
+| --- | --- |
+| [Installation](docs/INSTALLATION.md) | Installing/updating the Remote Script and platform notes |
+| [Getting started](docs/GETTING_STARTED.md) | First-time setup, speech, and basic command flow |
+| [Ableton Live connection](docs/ABLETON_LIVE.md) | Enabling the script and connecting over localhost |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | Common installation, browser, and connection problems |
+| [Architecture](docs/ARCHITECTURE.md) | How data and commands flow through Mantra |
+| [Ecosystem and dependency reference](docs/ECOSYSTEM.md) | All core, optional, development, and test components |
+| [Contributing](docs/CONTRIBUTING.md) | Repositories, local setup, tests, and contribution flow |
+| [Roadmap](docs/ROADMAP.md) | Areas of exploration, not delivery commitments |
 
 ## Project and privacy status
 
@@ -102,11 +96,10 @@ fully local. The experimental NLP classifier and private wake-word training proj
 production dependencies. Current limitations and network/data use are documented in the
 [ecosystem reference](docs/ECOSYSTEM.md).
 
-The project has not verified every Ableton Live release, operating system, or computer. Mantra supports
-Ableton Live 12.3 or later on macOS. Windows has not been verified, and Live 13 has not been tested.
-The offline mock is derived from third-party Live API stubs, which is not proof of compatibility with
-any real Live version. Follow the [installation guide](docs/INSTALLATION.md) and integration guidance
-as described, and report failures with your Live version and operating system.
+The project has not verified every Ableton Live release, operating system, or computer. The mock is
+derived from Live 12.3.6 API stubs, but that is not proof of compatibility with Live 12.3.6 or any
+other real Live version. Use the installer and integration guidance as described, and report
+failures with your Live version and operating system.
 
 ## Future goals and areas of exploration
 
